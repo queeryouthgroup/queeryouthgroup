@@ -12,7 +12,7 @@ interface Props {
   images: GalleryImage[];
 }
 
-export function PrideMediaGallery({ images }: Props) {
+export function MediaGallery({ images }: Props) {
   const [lightboxIndex, setLightboxIndex] = useState(-1);
 
   if (!images.length) {

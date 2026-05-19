@@ -28,7 +28,7 @@ export default function TeamRootPage() {
   const headerFont = locale === "ne" ? notoSansDevanagari.className : alegreyaSans.className;
 
   return (
-    <div className={`w-full flex flex-col flex-grow bg-white items-center`}>
+    <div className={`w-full flex flex-col grow bg-white items-center`}>
       {/* Header Section */}
       <div className="text-center max-w-4xl mx-auto px-4 py-8">
         <h1 className={`${headerFont} text-black font-bold text-3xl md:text-4xl mb-4`}>

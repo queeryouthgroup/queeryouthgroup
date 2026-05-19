@@ -6,7 +6,7 @@ import { getLocalizedPostWithFallback } from "@/lib/getLocalizedPostWithFallback
 import { client } from "@/sanity/lib/client";
 import type { PortableTextBlock } from "@portabletext/types";
 import type { GalleryImage } from "@/sanity/schemaTypes/galleryImageType";
-import { PrideMediaGallery } from "@/components/MediaGallery";
+import { MediaGallery } from "@/components/MediaGallery";
 
 const BASE_SLUG = "pride-media";
 
@@ -63,14 +63,16 @@ export default async function Page({ params }: PageProps) {
     const bodyImages = extractBodyImages(postContent.body, galleryImages.length);
     const allImages = [...galleryImages, ...bodyImages];
 
+    const title = locale == "en" ? "Nepal Pride Parade Media": "नेपाल गौरव यात्रा मिडिया";
+
     return (
       <div className="w-full flex flex-col grow bg-[#fafafc]">
         <div className="flex flex-col items-center mt-4 px-4 md:px-16 mb-16">
           <h1 className={`${alegreyaSans.className} text-black py-4 font-bold text-2xl`}>
-            {postContent.title}
+            {title}
           </h1>
 
-          <PrideMediaGallery images={allImages} />
+          <MediaGallery images={allImages} />
         </div>
       </div>
     );

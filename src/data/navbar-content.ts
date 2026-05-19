@@ -105,6 +105,10 @@ export const navbarLinks: NavbarLinks = {
       href: '/dictionary' 
     },
     {
+      name: 'Gallery',
+      href: '/gallery',
+    },
+    {
       name: 'Nepal Pride Parade',
       href: '/pride',
       children: [
@@ -232,6 +236,10 @@ export const navbarLinks: NavbarLinks = {
     { 
       name: 'शब्दकोश', 
       href: '/dictionary' 
+    },
+    {
+      name: 'ग्यालेरी',
+      href: '/gallery',
     },
     {
       name: 'नेपाल गौरव यात्रा',

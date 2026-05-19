@@ -30,7 +30,7 @@ export default async function AlumniPage({ params }: PageProps) {
         const alumniTitle = alumniData.title;
 
         return (
-            <div className={`${alegreyaSans.className} w-full flex flex-col flex-grow bg-white items-center`}>
+            <div className={`${alegreyaSans.className} w-full flex flex-col grow bg-white items-center`}>
                 <div className="text-center text-2xl">
                     <h1 className={`${alegreyaSans.className} text-black font-bold py-4 mt-4`}>
                         {alumniTitle}
@@ -53,13 +53,16 @@ export default async function AlumniPage({ params }: PageProps) {
                         </div>
                     ))}
                 </div>
+
+                <div className={`${alegreyaSans.className} w-full flex flex-col grow bg-white items-center pb-16`}>
+                </div>
             </div>
         );
 
     } catch (error) {
         console.error('Error loading alumni from Sanity:', error);
         return (
-            <div className="w-full flex flex-col flex-grow bg-white items-center justify-center min-h-[50vh]">
+            <div className="w-full flex flex-col grow bg-white items-center justify-center min-h-[50vh]">
                 <h1 className={`${alegreyaSans.className} text-red-600 font-bold text-2xl`}>
                     Content not available
                 </h1>

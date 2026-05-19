@@ -8,7 +8,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { alegreyaSans, notoSansDevanagari } from "@/ui/fonts";
-import { useTranslations } from "next-intl";
+// import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -30,20 +31,23 @@ export default function PublicationsCarousel() {
   const [imageError, setImageError] = useState<Record<number, boolean>>({});
   
   // Always call useTranslations at the top level
-  const t = useTranslations('HomepageReport');
+  // const t = useTranslations('HomepageReport');
   
-  // Get title with fallback handling
-  const getTitle = () => {
-    try {
-      return t('title');
-    } catch {
-      console.warn('Translation not found for HomepageReport, using fallback');
-      return "Publications"; // Fallback title
-    }
-  };
+  // // Get title with fallback handling
+  // const getTitle = () => {
+  //   try {
+  //     return t('title');
+  //   } catch {
+  //     console.warn('Translation not found for HomepageReport, using fallback');
+  //     return "Publications"; // Fallback title
+  //   }
+  // };
 
-  const title = getTitle();
+  // const title = getTitle();
+  const lang = useLocale(); 
 
+  const title = lang === "ne" ? "प्रकाशनहरू" : "Publications";
+  
   useEffect(() => {
     const publicationsData: Publication[] = [
       {

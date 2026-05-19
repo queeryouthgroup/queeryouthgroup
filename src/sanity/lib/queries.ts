@@ -77,3 +77,22 @@ export const TEAM_PAGE_QUERY = defineQuery(`
     }
   }
 `);
+
+// for Team Page
+export interface TeamMember {
+  name: string;
+  role?: string;
+  pronoun?: string;
+  email?: string;
+  image?: string;
+}
+
+export interface TeamSection {
+  sectionTitle?: string;
+  members: TeamMember[];
+}
+
+export interface TeamPageData {
+  title: string;
+  sections: TeamSection[];
+}
