@@ -1,7 +1,6 @@
 // Header/index.tsx
 
-import { alegreyaSans, gulzar, jomolhari, notoSansNewa } from "@/ui/fonts";
-import Link from "next/link";
+import { alegreyaSans, gulzar, jomolhari, notoSansKaithi, notoSansLimbu, notoSansNewa, notoSansTirhuta } from "@/ui/fonts";import Link from "next/link";
 import Image from "next/image";
 import { FaFacebook, FaInstagram, FaTiktok, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
@@ -60,13 +59,13 @@ export default function Header({ lang }: HeaderProps) {
               </div>
 
               <div className="hidden md:flex md:flex-row items-center gap-2 md:gap-16">
-                <span className={`${alegreyaSans.className} font-bold whitespace-nowrap text-xl text-center`}>
+                <span className={`${notoSansKaithi.className} font-bold whitespace-nowrap text-xl text-center`}>
                   𑂍𑂹𑂫𑂨𑂵𑂩 𑂨𑂳𑂟 𑂏𑂹𑂩𑂳𑂣
                 </span>
-                <span className={`${alegreyaSans.className} font-bold whitespace-nowrap text-xl text-center`}>
+                <span className={`${notoSansLimbu.className} font-bold whitespace-nowrap text-xl text-center`}>
                   ᤁᤫᤕᤣᤷ ᤕᤢᤌ᤻ ᤃᤪᤢᤵ
                 </span>
-                <span className={`${alegreyaSans.className} font-bold whitespace-nowrap text-xl text-center`}>
+                <span className={`${notoSansTirhuta.className} font-bold whitespace-nowrap text-xl text-center`}>
                   𑒏𑓂𑒫𑒨𑒹𑒩 𑒨𑒳𑒟 𑒑𑓂𑒩𑒳𑒣
                 </span>
                 <span className={`${jomolhari.className} font-bold whitespace-nowrap text-xl text-center`}>
