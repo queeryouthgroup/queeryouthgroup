@@ -1,6 +1,6 @@
 # Queer Youth Group Organization Website
 
-Welcome to the official repository for the [Queer Youth Group Organization website](https://queeryouthgroup.org.np/)! This project is built to provide a safe, informative, and engaging digital space for queer youth and allies.
+welcome to the official repository for the [Queer Youth Group Organization website](https://queeryouthgroup.org.np/)! This project is built to provide a safe, informative, and engaging digital space for queer youth and allies.
 
 ## 🌈 About
 
