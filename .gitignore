@@ -10,6 +10,7 @@
 !.yarn/releases
 !.yarn/versions
 pnpm-workspace.yaml
+prod.tar.gz
 
 # testing
 /coverage
