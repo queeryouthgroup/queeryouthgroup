@@ -1,17 +1,36 @@
 import type {StructureResolver} from 'sanity/structure'
+import {apiVersion} from './env'
 
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
-export const structure: StructureResolver = (S) =>
+export const structure: StructureResolver = (S, context) =>
   S.list()
     .title('Content')
     .items([
-      // Static website pages
+      // Website pages
       S.listItem()
         .title('Website Pages')
-        .child(
-          S.documentTypeList('post')
-            .title('Static Pages')
-        ),
+        .child(async () => {
+          // All pages except the old litigation posts
+          const pages = await context
+            .getClient({apiVersion})
+            .fetch<{_id: string}[]>(
+              `*[_type == "post" && !(slug.current in ["litigation", "litigation-en", "litigation-ne"])] | order(title asc) {_id}`,
+              {},
+              {perspective: 'drafts'},
+            )
+
+          return S.list()
+            .title('Website Pages')
+            .items([
+              S.documentTypeListItem('litigationCase').title('Litigation'),
+              ...pages.map((page) =>
+                S.documentListItem()
+                  .id(page._id)
+                  .schemaType('post')
+                  .child(S.document().schemaType('post').documentId(page._id)),
+              ),
+            ])
+        }),
 
       S.divider(),
 
@@ -32,6 +51,8 @@ export const structure: StructureResolver = (S) =>
 
       // Everything else
       ...S.documentTypeListItems().filter(
-        (item) => item.getId() && !['post', 'category', 'author'].includes(item.getId()!),
+        (item) =>
+          item.getId() &&
+          !['post', 'category', 'author', 'litigationCase'].includes(item.getId()!),
       ),
     ])
