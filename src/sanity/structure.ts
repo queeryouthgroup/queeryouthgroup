@@ -10,11 +10,11 @@ export const structure: StructureResolver = (S, context) =>
       S.listItem()
         .title('Website Pages')
         .child(async () => {
-          // All pages except the old litigation posts
+          // All pages except the old litigation and events posts
           const pages = await context
             .getClient({apiVersion})
             .fetch<{_id: string}[]>(
-              `*[_type == "post" && !(slug.current in ["litigation", "litigation-en", "litigation-ne"])] | order(title asc) {_id}`,
+              `*[_type == "post" && !(slug.current in ["litigation", "litigation-en", "litigation-ne", "events", "events-en", "events-ne"])] | order(title asc) {_id}`,
               {},
               {perspective: 'drafts'},
             )
@@ -23,6 +23,7 @@ export const structure: StructureResolver = (S, context) =>
             .title('Website Pages')
             .items([
               S.documentTypeListItem('litigationCase').title('Litigation'),
+              S.documentTypeListItem('event').title('Events'),
               ...pages.map((page) =>
                 S.documentListItem()
                   .id(page._id)
@@ -53,6 +54,6 @@ export const structure: StructureResolver = (S, context) =>
       ...S.documentTypeListItems().filter(
         (item) =>
           item.getId() &&
-          !['post', 'category', 'author', 'litigationCase'].includes(item.getId()!),
+          !['post', 'category', 'author', 'litigationCase', 'event'].includes(item.getId()!),
       ),
     ])

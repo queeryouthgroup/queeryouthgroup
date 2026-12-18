@@ -9,6 +9,7 @@ import { memberType } from './memberType'
 import { teamPageType } from './teamType'
 import { galleryImageType } from './galleryImageType'
 import { litigationCaseType } from './litigationCaseType'
+import { eventType } from './eventType'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -20,6 +21,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     memberType, 
     teamPageType, 
     galleryImageType,
-    litigationCaseType
+    litigationCaseType,
+    eventType
   ],
 }
