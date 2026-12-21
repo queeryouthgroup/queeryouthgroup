@@ -1,19 +1,50 @@
+export const dynamic = "force-dynamic";
+
 // import Image from "next/image";
 // import { roboto, openSans, alegreyaSans } from "@/ui/fonts";
-import Slideshow from "@/components/Slideshow";
+import type { SanityImageObject } from "@sanity/image-url/lib/types/types";
+import Slideshow, { type Slide } from "@/components/Slideshow";
 import Welcome from "@/components/Welcome";
 import Notice from "@/components/Notice";
-import VisionTab from "@/components/VisionTab";
+import VisionTab, { type VisionContent } from "@/components/VisionTab";
 import PublicationsCarousel from "@/components/Report";
 import Donations from "@/components/Donations";
 import Reveal from "@/components/Reveal";
+import { client } from "@/sanity/lib/client";
+import { urlFor } from "@/sanity/lib/imageUrl";
 
-export default function Home() {
+type HomePageData = VisionContent & {
+  slideshowImages?: (SanityImageObject & { alt?: string })[];
+};
+
+const homePageQuery = `*[_type == "homePage"][0]{
+  slideshowImages,
+  vision,
+  mission,
+  goals
+}`;
+
+export default async function Home() {
+  let data: HomePageData | null = null;
+  try {
+    data = await client.fetch<HomePageData | null>(homePageQuery);
+  } catch (error) {
+    console.error("Error loading home page:", error);
+  }
+
+  const slides: Slide[] = (data?.slideshowImages ?? [])
+    .filter((img) => img.asset)
+    .map((img, i) => ({
+      src: urlFor(img).width(1920).auto("format").url(),
+      alt: img.alt || `Slide ${i + 1}`,
+      objectPosition: img.hotspot ? `${img.hotspot.x * 100}% ${img.hotspot.y * 100}%` : undefined,
+    }));
+
   return (
     <main className="bg-[#FAF9FC] w-full flex flex-col items-center justify-start px-4 pt-4">
       {/* First container - image and welcome */}
       <section className="w-full max-w-7xl">
-        <Slideshow />
+        <Slideshow images={slides} />
       </section>
 
       {/* You can add a Welcome section, About, etc. below this */}
@@ -23,7 +54,9 @@ export default function Home() {
 
       {/* Visions, Goals, Mission */}
       <Reveal>
-        <VisionTab />
+        <VisionTab
+          content={{ vision: data?.vision, mission: data?.mission, goals: data?.goals }}
+        />
       </Reveal>
 
       {/* Notice section */}

@@ -9,16 +9,38 @@ type GoalItem = {
   content: string;
 };
 
-export default function VisionTab() {
+type Localized = { en?: string; ne?: string };
+type LocalizedBlock = { title?: Localized; content?: Localized };
+
+// Shape of vision / mission / goals in the Sanity "homePage" document
+export type VisionContent = {
+  vision?: LocalizedBlock;
+  mission?: LocalizedBlock;
+  goals?: { title?: Localized; items?: LocalizedBlock[] };
+};
+
+export default function VisionTab({ content }: { content?: VisionContent }) {
   const [activeTab, setActiveTab] = useState<'vision' | 'mission' | 'goal'>('vision');
   const t = useTranslations('VisionTab.tabContent');
   const currentLocale = useLocale();
+  const lang = currentLocale === 'ne' ? 'ne' : 'en';
 
   // Changing font per locale
-  const font = currentLocale == 'en' ? alegreyaSans.className : notoSansDevanagari.className; 
+  const font = currentLocale == 'en' ? alegreyaSans.className : notoSansDevanagari.className;
 
-  // Get goals with proper type casting
-  const goals = t.raw('goal.items') as GoalItem[];
+  // Sanity text for this language, falling back to the translation files when it is empty
+  const sections = {
+    vision: content?.vision,
+    mission: content?.mission,
+    goal: content?.goals,
+  };
+  const titleOf = (tab: 'vision' | 'mission' | 'goal') => sections[tab]?.title?.[lang] || t(`${tab}.title`);
+  const contentOf = (tab: 'vision' | 'mission') => sections[tab]?.content?.[lang] || t(`${tab}.content`);
+
+  const sanityGoals: GoalItem[] = (content?.goals?.items ?? [])
+    .map((item) => ({ title: item.title?.[lang] ?? '', content: item.content?.[lang] ?? '' }))
+    .filter((item) => item.title || item.content);
+  const goals = sanityGoals.length > 0 ? sanityGoals : (t.raw('goal.items') as GoalItem[]);
 
   return (
     <div className="w-full max-w-6xl mx-auto mb-16 px-4">
@@ -35,7 +57,7 @@ export default function VisionTab() {
                   : 'hover:bg-[#f5efe0] hover:text-black'
                 }`}
             >
-              {t(`${tab}.title`)}
+              {titleOf(tab)}
             </button>
           ))}
         </div>
@@ -49,13 +71,13 @@ export default function VisionTab() {
           {activeTab !== 'goal' ? (
             <div className="h-full flex flex-col justify-center">
               <p className="text-gray-700 text-base lg:text-lg leading-relaxed">
-                {t(`${activeTab}.content`)}
+                {contentOf(activeTab)}
               </p>
             </div>
           ) : (
             <div className="space-y-6">
               <h3 className="text-lg lg:text-xl font-bold text-[#d41367] mb-6">
-                {t('goal.title')}
+                {titleOf('goal')}
               </h3>
               <div className="grid gap-6 lg:gap-8">
                 {goals.map((item, index) => (
