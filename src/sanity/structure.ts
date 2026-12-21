@@ -2,58 +2,76 @@ import type {StructureResolver} from 'sanity/structure'
 import {apiVersion} from './env'
 
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
-export const structure: StructureResolver = (S, context) =>
-  S.list()
-    .title('Content')
-    .items([
-      // Website pages
-      S.listItem()
+
+// Old "post" pages that were replaced by the Litigation and Events document types
+const REPLACED_PAGE_SLUGS = [
+  'litigation',
+  'litigation-en',
+  'litigation-ne',
+  'events',
+  'events-en',
+  'events-ne',
+]
+
+// Every "post" page except the replaced ones
+const PAGES_QUERY = `*[_type == "post" && !(slug.current in $replacedSlugs)] | order(title asc) {_id}`
+
+// Types already shown in a section above, so they are left out of the list at the bottom
+const TYPES_SHOWN_ABOVE = ['homePage', 'post', 'litigationCase', 'event', 'category', 'author']
+
+export const structure: StructureResolver = (S, context) => {
+  // The one Home Page document, opened directly instead of from a list
+  const homePage = S.listItem()
+    .title('Home Page')
+    .id('homePage')
+    .child(S.document().schemaType('homePage').documentId('homePage'))
+
+  // One "post" page, opened by its id
+  const postPage = (id: string) =>
+    S.documentListItem()
+      .id(id)
+      .schemaType('post')
+      .child(S.document().schemaType('post').documentId(id))
+
+  const websitePages = S.listItem()
+    .title('Website Pages')
+    .child(async () => {
+      const pages = await context
+        .getClient({apiVersion})
+        .fetch<{_id: string}[]>(
+          PAGES_QUERY,
+          {replacedSlugs: REPLACED_PAGE_SLUGS},
+          {perspective: 'drafts'},
+        )
+
+      return S.list()
         .title('Website Pages')
-        .child(async () => {
-          // All pages except the old litigation and events posts
-          const pages = await context
-            .getClient({apiVersion})
-            .fetch<{_id: string}[]>(
-              `*[_type == "post" && !(slug.current in ["litigation", "litigation-en", "litigation-ne", "events", "events-en", "events-ne"])] | order(title asc) {_id}`,
-              {},
-              {perspective: 'drafts'},
-            )
+        .items([
+          homePage,
+          S.documentTypeListItem('litigationCase').title('Litigation'),
+          S.documentTypeListItem('event').title('Events'),
+          ...pages.map((page) => postPage(page._id)),
+        ])
+    })
 
-          return S.list()
-            .title('Website Pages')
-            .items([
-              S.documentTypeListItem('litigationCase').title('Litigation'),
-              S.documentTypeListItem('event').title('Events'),
-              ...pages.map((page) =>
-                S.documentListItem()
-                  .id(page._id)
-                  .schemaType('post')
-                  .child(S.document().schemaType('post').documentId(page._id)),
-              ),
-            ])
-        }),
-
-      S.divider(),
-
-      // Blog posts
-      S.listItem()
+  const blog = S.listItem()
+    .title('Blog')
+    .child(
+      S.list()
         .title('Blog')
-        .child(
-          S.list()
-            .title('Blog')
-            .items([
-              S.documentTypeListItem('blogPost').title('Blog Posts'),
-              S.documentTypeListItem('category').title('Categories'),
-              S.documentTypeListItem('author').title('Authors'),
-            ])
-        ),
+        .items([
+          S.documentTypeListItem('blogPost').title('Blog Posts'),
+          S.documentTypeListItem('category').title('Categories'),
+          S.documentTypeListItem('author').title('Authors'),
+        ]),
+    )
 
-      S.divider(),
+  const everythingElse = S.documentTypeListItems().filter((item) => {
+    const id = item.getId()
+    return id !== undefined && !TYPES_SHOWN_ABOVE.includes(id)
+  })
 
-      // Everything else
-      ...S.documentTypeListItems().filter(
-        (item) =>
-          item.getId() &&
-          !['post', 'category', 'author', 'litigationCase', 'event'].includes(item.getId()!),
-      ),
-    ])
+  return S.list()
+    .title('Content')
+    .items([websitePages, S.divider(), blog, S.divider(), ...everythingElse])
+}
