@@ -5,8 +5,6 @@ import { categoryType } from './categoryType'
 import { postType } from './postType'
 import { blogPostType } from './blogPostType'
 import { authorType } from './authorType'
-import { memberType } from './memberType'
-import { teamPageType } from './teamType'
 import { galleryImageType } from './galleryImageType'
 import { litigationCaseType } from './litigationCaseType'
 import { eventType } from './eventType'
@@ -22,8 +20,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     postType, 
     blogPostType, 
     authorType, 
-    memberType, 
-    teamPageType, 
     galleryImageType,
     litigationCaseType,
     eventType,
