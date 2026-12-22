@@ -61,42 +61,6 @@ export const getPostsBySlugPrefixQuery = groq`
   }
 `
 
-// Teampage query 
-export const TEAM_PAGE_QUERY = defineQuery(`
-  *[_type == "teamPage" && slug.current == $slug][0]{
-    title,
-    sections[]{
-      sectionTitle,
-      members[]->{
-        name,
-        role,
-        pronoun,
-        email,
-        "image": image.asset->url
-      }
-    }
-  }
-`);
-
-// for Team Page
-export interface TeamMember {
-  name: string;
-  role?: string;
-  pronoun?: string;
-  email?: string;
-  image?: string;
-}
-
-export interface TeamSection {
-  sectionTitle?: string;
-  members: TeamMember[];
-}
-
-export interface TeamPageData {
-  title: string;
-  sections: TeamSection[];
-}
-
 // About page query (aboutPage document). Text is picked for $locale, falling back to English.
 export const ABOUT_PAGE_QUERY = defineQuery(`
   *[_type == "aboutPage"][0]{
