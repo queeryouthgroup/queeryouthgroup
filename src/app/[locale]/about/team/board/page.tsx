@@ -5,18 +5,22 @@ import { getLocale } from 'next-intl/server';
 import { alegreyaSans } from "@/ui/fonts";
 import Card from "@/components/Card";
 import { client } from "@/sanity/lib/client";
-import { TEAM_PAGE_QUERY, TeamPageData } from "@/sanity/lib/queries";
+import { POSITIONS_QUERY, PositionData } from "@/sanity/lib/queries";
 
-const BASE_SLUG = "board";
+const PAGE_TITLE: Record<string, string> = {
+  en: "Board Members",
+  ne: "सञ्चालक समिति",
+};
 
 export default async function BoardPage() {
   const locale = await getLocale();
-  const slug = `${BASE_SLUG}-${locale}`;
 
-  const boardPage: TeamPageData = await client.fetch(TEAM_PAGE_QUERY, { slug });
+  const positions: PositionData[] = await client.fetch(POSITIONS_QUERY, { group: "board", locale });
 
-  // Board has one section — pull members from it
-  const members = boardPage?.sections?.[0]?.members ?? [];
+  // One card per person, in position order, with the position title as the role
+  const members = (positions ?? []).flatMap((position) =>
+    (position.people ?? []).map((person) => ({ ...person, role: position.title }))
+  );
 
   const firstRowMember = members[0];
   const secondRowMembers = members.slice(1, 4);
@@ -26,7 +30,7 @@ export default async function BoardPage() {
     <div className={`${alegreyaSans.className} w-full flex flex-col grow bg-white items-center`}>
       <div className="text-center text-2xl">
         <h1 className={`${alegreyaSans.className} text-black font-bold py-4 mt-4`}>
-          {boardPage?.title}
+          {PAGE_TITLE[locale] ?? PAGE_TITLE.en}
         </h1>
       </div>
 

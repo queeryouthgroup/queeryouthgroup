@@ -4,14 +4,11 @@
 export const dynamic = "force-dynamic";
 
 import { alegreyaSans } from "@/ui/fonts";
-import { getLocalizedPostWithFallback } from "@/lib/getLocalizedPostWithFallback";
 import { PortableText } from '@portabletext/react';
 import { portableTextComponents } from "@/components/PortableTextComponent";
+import { client } from "@/sanity/lib/client";
+import { ABOUT_PAGE_QUERY, AboutPageData } from "@/sanity/lib/queries";
 import Image from "next/image";
-
-// Base slugs
-const ABOUT_SLUG = "about-us";
-const LOGO_SLUG = "logo";
 
 interface PageProps {
     params: Promise<{ locale: string }>;
@@ -19,27 +16,27 @@ interface PageProps {
 
 export default async function Page({ params }: PageProps) {
     const { locale } = await params;
-    
+
     try {
-        // Fetch both posts from Sanity
-        const [aboutPost, logoPost] = await Promise.all([
-            getLocalizedPostWithFallback(locale, ABOUT_SLUG),
-            getLocalizedPostWithFallback(locale, LOGO_SLUG),
-        ]);
+        // Fetch the About Page document from Sanity
+        const aboutPage = await client.fetch<AboutPageData | null>(ABOUT_PAGE_QUERY, { locale });
+
+        if (!aboutPage) {
+            throw new Error("About Page document not found");
+        }
 
         return (
             <div className="w-full flex flex-col grow bg-[#fafafc]">
-                
-                {/* About Section */}
+
+                {/* Introduction Section */}
                 <div className="flex flex-col items-center mt-4 px-16 md:mx-64 sm:mx-2">
                     <h1 className={`${alegreyaSans.className} text-black py-4 font-bold text-2xl`}>
-                        {aboutPost.title}
+                        {aboutPage.introduction?.title}
                     </h1>
-                    
-                    {/* Use imported PortableText component */}
+
                     <div className="w-full">
                         <PortableText 
-                            value={aboutPost.body} 
+                            value={aboutPage.introduction?.body ?? []} 
                             components={portableTextComponents}
                         />
                     </div>
@@ -48,11 +45,11 @@ export default async function Page({ params }: PageProps) {
                 {/* Logo Section */}
                 <div className="flex flex-col items-center mt-4 px-16 md:mx-64 sm:mx-2 mb-16">
                     <h1 className={`${alegreyaSans.className} text-black py-4 font-bold text-2xl`}>
-                        {logoPost.title}
+                        {aboutPage.logo?.title}
                     </h1>
 
                     <div className="flex justify-center mb-16">
-                        <Image 
+                        <Image
                             src="/qyg-logo.svg"
                             alt="organization logo"
                             width={400}
@@ -60,10 +57,9 @@ export default async function Page({ params }: PageProps) {
                         />
                     </div>
 
-                    {/* Use imported PortableText component */}
                     <div className="w-full">
                         <PortableText 
-                            value={logoPost.body} 
+                            value={aboutPage.logo?.body ?? []} 
                             components={portableTextComponents}
                         />
                     </div>
@@ -73,7 +69,7 @@ export default async function Page({ params }: PageProps) {
         );
 
     } catch (error) {
-        console.error('Error loading posts from Sanity:', error);
+        console.error('Error loading About Page from Sanity:', error);
 
         return (
             <div className="w-full flex flex-col grow bg-[#fafafc]">
