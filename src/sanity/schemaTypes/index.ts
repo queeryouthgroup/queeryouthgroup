@@ -9,6 +9,7 @@ import { galleryImageType } from './galleryImageType'
 import { litigationCaseType } from './litigationCaseType'
 import { eventType } from './eventType'
 import { homePageType } from './homePageType'
+import { eventSlideshowType } from './eventSlideshowType'
 import { aboutPageType } from './aboutPageType'
 import { personType } from './personType'
 import { positionType } from './positionType'
@@ -24,6 +25,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     litigationCaseType,
     eventType,
     homePageType,
+    eventSlideshowType,
     aboutPageType,
     personType,
     positionType

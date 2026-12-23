@@ -10,29 +10,38 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import "swiper/css";
 import "swiper/css/navigation";
 
-import { getLocalizedPostWithFallback } from "@/lib/getLocalizedPostWithFallback";
+import type { SanityImageObject } from "@sanity/image-url/lib/types/types";
+import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/imageUrl"; // standard sanity image builder
 
+type EventSlideshowData = {
+  slideshowImages?: (SanityImageObject & { alt?: string })[];
+};
+
+const eventSlideshowQuery = `*[_type == "eventSlideshow"][0]{
+  slideshowImages
+}`;
+
 export default function Notice() {
-  const [images, setImages] = useState<string[]>([]);
+  const [images, setImages] = useState<{ src: string; alt: string }[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function fetchNoticeImages() {
       try {
-        // fetch the post with slug = "notice"
-        const post = await getLocalizedPostWithFallback("en", "notice");
+        // fetch the Event Slideshow document
+        const data = await client.fetch<EventSlideshowData | null>(eventSlideshowQuery);
 
-        if (post?.body) {
-          // filter out only images
-          const urls = post.body
-            .filter((block: any) => block._type === "image" && block.asset)
-            .map((block: any) => urlFor(block).width(1200).url());
+        const slides = (data?.slideshowImages ?? [])
+          .filter((img) => img.asset)
+          .map((img, i) => ({
+            src: urlFor(img).width(1200).auto("format").url(),
+            alt: img.alt || `Event ${i + 1}`,
+          }));
 
-          setImages(urls);
-        }
+        setImages(slides);
       } catch (err) {
-        console.error("Error fetching notice images from Sanity:", err);
+        console.error("Error fetching event slideshow images from Sanity:", err);
       } finally {
         setIsLoading(false);
       }
@@ -44,7 +53,7 @@ export default function Notice() {
   if (isLoading || images.length === 0) return null;
 
   return (
-    <div className="w-full max-w-[400px] lg:max-w-[800px] mx-auto relative group">
+    <div className="w-[min(400px,calc(100vw-2rem))] lg:w-[480px] mx-auto relative group">
       <Swiper
         modules={[Autoplay, Navigation]}
         spaceBetween={0}
@@ -59,14 +68,14 @@ export default function Notice() {
       >
         {images.map((img, index) => (
           <SwiperSlide key={index}>
-            <div className="relative w-full aspect-auto">
+            <div className="relative w-full aspect-[4/5] overflow-hidden bg-neutral-900">
+              {/* Full image stretched to fill the box, never cropped */}
               <Image
-                src={img}
-                alt={`Notice ${index + 1}`}
-                width={800}
-                height={0}
-                style={{ height: 'auto' }}
-                className="w-full h-auto object-contain"
+                src={img.src}
+                alt={img.alt}
+                fill
+                unoptimized
+                className="object-fill"
                 priority={index === 0}
               />
             </div>
