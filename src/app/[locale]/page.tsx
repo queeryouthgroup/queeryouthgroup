@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 import type { SanityImageObject } from "@sanity/image-url/lib/types/types";
 import Slideshow, { type Slide } from "@/components/Slideshow";
 import Welcome from "@/components/Welcome";
-import Notice from "@/components/Notice";
+import Notice, { type NoticeSlide } from "@/components/Notice";
 import VisionTab, { type VisionContent } from "@/components/VisionTab";
 import PublicationsCarousel from "@/components/Report";
 import Donations from "@/components/Donations";
@@ -24,6 +24,14 @@ const homePageQuery = `*[_type == "homePage"][0]{
   goals
 }`;
 
+type EventSlideshowData = {
+  slideshowImages?: (SanityImageObject & { alt?: string })[];
+};
+
+const eventSlideshowQuery = `*[_type == "eventSlideshow"][0]{
+  slideshowImages
+}`;
+
 export default async function Home() {
   let data: HomePageData | null = null;
   try {
@@ -31,6 +39,20 @@ export default async function Home() {
   } catch (error) {
     console.error("Error loading home page:", error);
   }
+
+  let eventData: EventSlideshowData | null = null;
+  try {
+    eventData = await client.fetch<EventSlideshowData | null>(eventSlideshowQuery);
+  } catch (error) {
+    console.error("Error loading event slideshow:", error);
+  }
+
+  const eventSlides: NoticeSlide[] = (eventData?.slideshowImages ?? [])
+    .filter((img) => img.asset)
+    .map((img, i) => ({
+      src: urlFor(img).width(1200).auto("format").url(),
+      alt: img.alt || `Event ${i + 1}`,
+    }));
 
   const slides: Slide[] = (data?.slideshowImages ?? [])
     .filter((img) => img.asset)
@@ -62,7 +84,7 @@ export default async function Home() {
       {/* Notice section */}
       <Reveal>
         <div className="mb-16 mt-16 text-center">
-          <Notice />
+          <Notice images={eventSlides} />
         </div>
       </Reveal>
 

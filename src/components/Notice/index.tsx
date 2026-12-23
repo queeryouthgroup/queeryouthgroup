@@ -2,7 +2,6 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation } from "swiper/modules";
 import Image from "next/image";
@@ -10,47 +9,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import "swiper/css";
 import "swiper/css/navigation";
 
-import type { SanityImageObject } from "@sanity/image-url/lib/types/types";
-import { client } from "@/sanity/lib/client";
-import { urlFor } from "@/sanity/lib/imageUrl"; // standard sanity image builder
+export type NoticeSlide = { src: string; alt: string };
 
-type EventSlideshowData = {
-  slideshowImages?: (SanityImageObject & { alt?: string })[];
-};
-
-const eventSlideshowQuery = `*[_type == "eventSlideshow"][0]{
-  slideshowImages
-}`;
-
-export default function Notice() {
-  const [images, setImages] = useState<{ src: string; alt: string }[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchNoticeImages() {
-      try {
-        // fetch the Event Slideshow document
-        const data = await client.fetch<EventSlideshowData | null>(eventSlideshowQuery);
-
-        const slides = (data?.slideshowImages ?? [])
-          .filter((img) => img.asset)
-          .map((img, i) => ({
-            src: urlFor(img).width(1200).auto("format").url(),
-            alt: img.alt || `Event ${i + 1}`,
-          }));
-
-        setImages(slides);
-      } catch (err) {
-        console.error("Error fetching event slideshow images from Sanity:", err);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    fetchNoticeImages();
-  }, []);
-
-  if (isLoading || images.length === 0) return null;
+export default function Notice({ images }: { images?: NoticeSlide[] }) {
+  if (!images || images.length === 0) return null;
 
   return (
     <div className="w-[min(400px,calc(100vw-2rem))] lg:w-[480px] mx-auto relative group">
