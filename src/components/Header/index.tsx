@@ -89,7 +89,7 @@ export default function Header({ lang }: HeaderProps) {
             <Link href="https://www.tiktok.com/@queeryouthgroup/" target="_blank" rel="noopener noreferrer" className="hover:text-[#DD4285] transition duration-300 ease-in-out">
               <FaTiktok size={24} />
             </Link>
-            <Link href="https://www.linkedin.com/company/68658037/admin/page-posts/published/" target="_blank" rel="noopener noreferrer" className="hover:text-[#DD4285] transition duration-300 ease-in-out">
+            <Link href="https://www.linkedin.com/company/queer-youth-group" target="_blank" rel="noopener noreferrer" className="hover:text-[#DD4285] transition duration-300 ease-in-out">
               <FaLinkedin size={24} />
             </Link>
           </div>

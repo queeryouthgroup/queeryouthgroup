@@ -47,7 +47,7 @@ export const footerContent: FooterContent = {
       { name: "Instagram", icon: "FaInstagram", href: "https://www.instagram.com/qygnepal/" },
       { name: "Twitter", icon: "FaXTwitter", href: "https://twitter.com/qygnepal/" },
       { name: "Tiktok", icon: "FaTiktok", href: "https://www.tiktok.com/@queeryouthgroup/"},
-      { name: "LinkedIn", icon: "FaLinkedin", href: "https://www.linkedin.com/company/68658037/admin/page-posts/published/ " }
+      { name: "LinkedIn", icon: "FaLinkedin", href: "https://www.linkedin.com/company/queer-youth-group " }
     ],
     copyright: `© ${new Date().getFullYear()} Queer Youth Group. All rights reserved.`,
   },
