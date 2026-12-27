@@ -13,6 +13,8 @@ import { eventSlideshowType } from './eventSlideshowType'
 import { aboutPageType } from './aboutPageType'
 import { personType } from './personType'
 import { positionType } from './positionType'
+import { policyAdvocacyType } from './policyAdvocacyType'
+import { awarenessType } from './awarenessType'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -28,6 +30,8 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     eventSlideshowType,
     aboutPageType,
     personType,
-    positionType
+    positionType,
+    policyAdvocacyType,
+    awarenessType
   ],
 }
