@@ -1,8 +1,8 @@
-// For fetching json content from dictionary.json
+// For fetching dictionary entries from Sanity, through /api/dictionary
 
 // utils/fetch-json.ts
 interface DictionaryEntry {
-  id?: number
+  id?: string
   english: string
   nepali: string
   definition_en: string
@@ -19,18 +19,18 @@ interface DictionaryResponse {
 }
 
 /**
- * Fetches dictionary data from the local JSON file
+ * Fetches dictionary data from Sanity
  * @returns Promise containing dictionary data and error state
  */
 export async function fetchDictionaryData(): Promise<DictionaryResponse> {
   try {
-    // Import the JSON file directly
-    const dictionaryData = await import('@/data/dictionary.json')
-    
-    return {
-      data: dictionaryData.data || [],
-      error: null
+    const response = await fetch('/api/dictionary')
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`)
     }
+
+    return await response.json()
   } catch (error) {
     console.error('Error loading dictionary data:', error)
     return {

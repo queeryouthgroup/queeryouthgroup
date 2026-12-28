@@ -6,7 +6,7 @@ import { fetchDictionaryData } from '@/utils/fetch-json'
 
 // Define the type for your dictionary entry
 interface DictionaryEntry {
-  id?: number
+  id?: string
   english: string
   nepali: string
   definition_en: string
@@ -136,12 +136,12 @@ export default function DictionaryPage() {
     }
   }
 
-  // Fetch dictionary entries from local JSON file
+  // Fetch dictionary entries from Sanity
   useEffect(() => {
     const loadEntries = async () => {
       try {
         setLoading(true)
-        console.log('Loading dictionary data from JSON...')
+        console.log('Loading dictionary data from Sanity...')
         
         const result = await fetchDictionaryData()
 

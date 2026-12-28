@@ -123,6 +123,21 @@ export const ALUMNI_QUERY = defineQuery(`
   }
 `);
 
+// Dictionary entries, in the flat shape the dictionary page uses
+export const DICTIONARY_QUERY = defineQuery(`
+  *[_type == "dictionaryEntry"] | order(lower(word.en) asc){
+    "id": _id,
+    "english": coalesce(word.en, ""),
+    "nepali": coalesce(word.ne, ""),
+    "definition_en": coalesce(definition.en, ""),
+    "definition_ne": coalesce(definition.ne, ""),
+    "etymology_en": etymology.en,
+    "etymology_ne": etymology.ne,
+    "explanation_en": explanation.en,
+    "explanation_ne": explanation.ne
+  }
+`);
+
 // for Board, Staff and Alumni pages
 export interface PersonData {
   _id: string;
