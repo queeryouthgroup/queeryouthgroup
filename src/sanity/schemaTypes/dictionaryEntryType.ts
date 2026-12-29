@@ -17,6 +17,12 @@ export const dictionaryEntryType = defineType({
       ],
     }),
     defineField({
+      name: 'slug',
+      type: 'slug',
+      options: { source: 'word.en', maxLength: 96 },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'definition',
       title: 'Definition',
       type: 'object',
