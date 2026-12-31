@@ -17,7 +17,7 @@ const REPLACED_PAGE_SLUGS = [
 const PAGES_QUERY = `*[_type == "post" && !(slug.current in $replacedSlugs)] | order(title asc) {_id}`
 
 // Types already shown in a section above, so they are left out of the list at the bottom
-const TYPES_SHOWN_ABOVE = ['homePage', 'eventSlideshow', 'aboutPage', 'post', 'litigationCase', 'event', 'policyAdvocacy', 'awareness', 'dictionaryEntry', 'category', 'author']
+const TYPES_SHOWN_ABOVE = ['homePage', 'eventSlideshow', 'aboutPage', 'post', 'litigationCase', 'event', 'policyAdvocacy', 'awareness', 'dictionaryEntry', 'resource', 'languageWork', 'category', 'author']
 
 export const structure: StructureResolver = (S, context) => {
   // The one Home Page document, opened directly instead of from a list
@@ -67,6 +67,8 @@ export const structure: StructureResolver = (S, context) => {
           S.documentTypeListItem('policyAdvocacy').title('Policy Advocacy'),
           S.documentTypeListItem('awareness').title('Awareness'),
           S.documentTypeListItem('dictionaryEntry').title('Dictionary'),
+          S.documentTypeListItem('resource').title('Resource Creation and Knowledge Production'),
+          S.documentTypeListItem('languageWork').title('Language Justice'),
           ...pages.map((page) => postPage(page._id)),
         ])
     })
