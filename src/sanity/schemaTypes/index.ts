@@ -15,6 +15,8 @@ import { personType } from './personType'
 import { positionType } from './positionType'
 import { policyAdvocacyType } from './policyAdvocacyType'
 import { dictionaryEntryType } from './dictionaryEntryType'
+import { resourceType } from './resourceType'
+import { languageWorkType } from './languageWorkType'
 import { awarenessType } from './awarenessType'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
@@ -34,6 +36,8 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     positionType,
     policyAdvocacyType,
     dictionaryEntryType,
+    resourceType,
+    languageWorkType,
     awarenessType
   ],
 }
